@@ -20,13 +20,13 @@ use authgraph_core::{
     keyexchange::{AuthGraphParticipant, MAX_OPENED_SESSIONS},
     ta::{AuthGraphTa, Role},
 };
-use authgraph_wire::fragmentation::{Fragmenter, Reassembler, PLACEHOLDER_MORE_TO_COME};
+use authgraph_wire::fragmentation::{Fragmenter, PLACEHOLDER_MORE_TO_COME, Reassembler};
 use core::cell::RefCell;
 use log::{debug, error, info};
 use secretkeeper_core::ta::SecretkeeperTa;
 use tipc::{
-    service_dispatcher, ConnectResult, Deserialize, Handle, Manager, MessageResult, PortCfg,
-    Serialize, Serializer, TipcError, Uuid,
+    ConnectResult, Deserialize, Handle, Manager, MessageResult, PortCfg, Serialize, Serializer,
+    TipcError, Uuid, service_dispatcher,
 };
 use trusty_std::alloc::TryAllocFrom;
 
